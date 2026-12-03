@@ -20,7 +20,7 @@ section{display:grid;gap:16px}[hidden]{display:none!important}.ban{background:li
 .bs{overflow:auto;max-height:calc(100vh - 240px);min-height:260px}
 .lgd{margin-top:10px;font-size:12px}.lgd i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 12px}
 
-nav select{border:0;background:#e2e8f0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer;max-width:260px}nav select.sel-on{background:#0e7490;color:#fff}nav .home{font-weight:700}
+nav select{border:0;background:#e2e8f0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer;max-width:260px}nav select.sel-on{background:#0e7490;color:#fff}nav .home{font-weight:700}nav input.cu{border:2px solid #e2e8f0;background:#fff;border-radius:8px;padding:8px 12px;font:inherit;width:190px;max-width:100%}nav input.cu:focus{outline:0;border-color:#0e7490}
 .tcard{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 4px 14px #1e3a8a1f}.tbar{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-bottom:10px;color:#475569;font-size:12px}.tbar select{border:1px solid #cbd5e1;border-radius:6px;padding:4px 8px;font:inherit}
 .tjd{margin:0 0 14px;text-align:center;font-size:19px;letter-spacing:.6px;color:#fff;background:linear-gradient(90deg,#1e3a8a,#0e7490);padding:12px;border-radius:10px}
 .tw{overflow-x:auto;border-radius:10px;border:1px solid #cbd5e1}.tb{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
@@ -56,7 +56,7 @@ $('tl').innerHTML=D.hist.slice(-12).reverse().map(h=>`<li><b>${h.ts}</b> &mdash;
 const R_=v=>'Rp '+fm(v),G=n=>/^RETRIBUSI/.test(n)?'RETRIBUSI':/^LAIN/.test(n)?'LAIN-LAIN PAD':'PAJAK',rc=p=>p>=100?'#16a34a':p>=80?'#f59e0b':'#dc2626';
 const P=[['p-beranda','🏠 Beranda'],['p-dash','Ringkasan'],['p-info','🎨 Infografis'],['p-diag','📈 Diagram'],['p-band','⚖️ Bandingkan UPPPD']];
 $('nav').innerHTML=P.filter(p=>p[0]!='p-dash').map(p=>`<button data-p=${p[0]}>${p[1]}</button>`).join('');
-const show=id=>{[...P.map(p=>p[0]),'p-tab'].forEach(i=>{$(i).hidden=i!=id});document.querySelectorAll('#nav button').forEach(b=>b.className=(b.dataset.p==id?'on':'')+(b.dataset.p=='p-beranda'?' home':''));if(id!='p-tab')['sj','su'].forEach(i=>{const e=$(i);if(e){e.value='';e.className=''}});window.scrollTo(0,0)};
+const show=id=>{[...P.map(p=>p[0]),'p-tab'].forEach(i=>{$(i).hidden=i!=id});document.querySelectorAll('#nav button').forEach(b=>b.className=(b.dataset.p==id?'on':'')+(b.dataset.p=='p-beranda'?' home':''));if(id!='p-tab')['sj','su','cu'].forEach(i=>{const e=$(i);if(e){e.value='';if(e.tagName=='SELECT')e.className=''}});window.scrollTo(0,0)};
 $('nav').onclick=e=>e.target.dataset.p&&show(e.target.dataset.p);
 /* INFOGRAFIS */
 const sm=(L,k)=>L.reduce((s,x)=>s+x[k],0),ST=['TOTAL','PAJAK','RETRIBUSI','LAIN-LAIN PAD'].map(g=>{const L=g=='TOTAL'?J:J.filter(x=>G(x.nama)==g),t=sm(L,'t26'),r=sm(L,'r26');return{g,r,p:t?r/t*100:0}});
@@ -98,9 +98,11 @@ function tampil(tp,v){CUR=[tp,v];let rows,judul,kol;
  (rows.length?`<div class="tw"><table class="tb"><thead><tr><th rowspan="2" class="no">No.<th rowspan="2" class="wl">${kol}<th colspan="4" class="y26">s.d ${tg.d} ${tg.b} ${tg.y}<th colspan="4" class="y25">s.d ${tg.d} ${tg.b} ${tg.y-1}</tr><tr>`+sub('s26',['Target','Realisasi','%','Gap'])+sub('s25',['Target','Realisasi','%','Gap'])+`</tr></thead><tbody>`+
  rows.map((x,i)=>`<tr><td class="no">${i+1}<td class="wl">${x.nama}${cells(x)}</tr>`).join('')+`</tbody><tfoot><tr><td class="wl" colspan="2">JUMLAH${cells(tot)}</tr></tfoot></table></div><div class="tnote">Nilai dalam ${SL[SAT]}. Gap = Target − Realisasi (<span class="gm">merah</span> = masih kurang, <span class="gl">hijau</span> = melampaui target). Warna % : <i style="background:#16a34a"></i>≥100% <i style="background:#f59e0b"></i>80–99,99% <i style="background:#dc2626"></i>&lt;80%</div>`
  :`<div class="c">Data belum tersedia. Simpan halaman Infotax terkait sebagai <b>halaman_&lt;kode&gt;.html</b> di folder skrip, lalu jalankan ulang.</div>`)+`</div>`;
- show('p-tab');const a=$(tp=='j'?'sj':'su'),b=$(tp=='j'?'su':'sj');b.value='';b.className='';a.value=v;a.className='sel-on'}
-$('nav').insertAdjacentHTML('beforeend',`<select id="sj"><option value="">📑 Per Jenis Pajak</option>`+D.allkats.map(k=>K.includes(k)?`<option>${k}</option>`:`<option value="${k}" disabled>${k} (belum ada data)</option>`).join('')+`</select><select id="su"><option value="">📍 Per UPPPD</option>`+WN.map(u=>`<option>${u}</option>`).join('')+`</select>`);
+ show('p-tab');const a=$(tp=='j'?'sj':'su'),b=$(tp=='j'?'su':'sj');b.value='';b.className='';a.value=v;a.className='sel-on';if($('cu'))$('cu').value=tp=='u'?v:''}
+$('nav').insertAdjacentHTML('beforeend',`<select id="sj"><option value="">📑 Per Jenis Pajak</option>`+D.allkats.map(k=>K.includes(k)?`<option>${k}</option>`:`<option value="${k}" disabled>${k} (belum ada data)</option>`).join('')+`</select><select id="su"><option value="">📍 Per UPPPD</option>`+WN.map(u=>`<option>${u}</option>`).join('')+`</select><input id="cu" class="cu" list="dl-u" placeholder="Cari UPPPD..." autocomplete="off"><datalist id="dl-u">`+WN.map(u=>`<option value="${u}">`).join('')+`</datalist>`);
 $('nav').onchange=e=>{const s=e.target;if(s.id=='sj'||s.id=='su'){s.value?tampil(s.id=='sj'?'j':'u',s.value):show('p-beranda')}};
+function cariU(enter){const q=$('cu').value.trim().toUpperCase();if(!q)return;const m=WN.find(u=>u.toUpperCase()==q)||(enter?WN.find(u=>u.toUpperCase().includes(q)):null);if(m)tampil('u',m)}
+$('cu').oninput=()=>cariU(false);$('cu').onkeydown=e=>{if(e.key=='Enter')cariU(true)};
 $('p-tab').onchange=e=>{if(e.target.id=='sat'){SAT=+e.target.value;CUR&&tampil(CUR[0],CUR[1])}};
 /* TABEL HOME (gaya peringkat) */
 const HT=(id,L,hd)=>{L=L.map(x=>({...x,p:x.t?x.r/x.t*100:null,v:x.r5?(x.r/x.r5-1)*100:0})).sort((a,b)=>(b.p??-1)-(a.p??-1));const n=L.length,s=k=>L.reduce((q,x)=>q+x[k],0),TT=s('t'),RR=s('r'),R5=s('r5');
